@@ -1,0 +1,132 @@
+<Window x:Class="renameAll.HelpWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="使用说明 - 批量重命名工具" Height="620" Width="700"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        
+        <!-- 标题 -->
+        <TextBlock Grid.Row="0" Text="批量重命名工具 使用说明" FontSize="20" FontWeight="Bold" Margin="0,0,0,20" Foreground="#FF2196F3"/>
+        
+        <!-- 内容区域 -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <!-- 步骤1 -->
+                <Border Background="#FFF5F5F5" Padding="15" Margin="0,0,0,15" CornerRadius="5">
+                    <StackPanel>
+                        <TextBlock Text="1. 选择文件夹" FontSize="16" FontWeight="Bold" Foreground="#FF4CAF50" Margin="0,0,0,10"/>
+                        <TextBlock TextWrapping="Wrap" FontSize="14" Foreground="#FF333333">
+                            点击【浏览...】按钮，选择需要重命名文件所在的文件夹。
+                        </TextBlock>
+                        <TextBlock TextWrapping="Wrap" FontSize="14" Foreground="#FF666666" Margin="0,5,0,0">
+                            💡 选择文件夹后会自动加载文件并显示预览效果。
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+                
+                <!-- 步骤2 -->
+                <Border Background="#FFF5F5F5" Padding="15" Margin="0,0,0,15" CornerRadius="5">
+                    <StackPanel>
+                        <TextBlock Text="2. 设置筛选条件" FontSize="16" FontWeight="Bold" Foreground="#FF4CAF50" Margin="0,0,0,10"/>
+                        <TextBlock TextWrapping="Wrap" FontSize="14" Foreground="#FF333333" Margin="0,0,0,8">
+                            <Run FontWeight="Bold">文件类型：</Run>从下拉列表选择，或直接输入自定义后缀（如 log、psd）
+                        </TextBlock>
+                        <TextBlock TextWrapping="Wrap" FontSize="14" Foreground="#FF333333">
+                            <Run FontWeight="Bold">序号位数：</Run>留空则不填充零（1,2,3...），填数字则自动填充零（01,02...）
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+                
+                <!-- 步骤3 -->
+                <Border Background="#FFF5F5F5" Padding="15" Margin="0,0,0,15" CornerRadius="5">
+                    <StackPanel>
+                        <TextBlock Text="3. 设置文件名模板" FontSize="16" FontWeight="Bold" Foreground="#FF4CAF50" Margin="0,0,0,10"/>
+                        <TextBlock TextWrapping="Wrap" FontSize="14" Foreground="#FF333333" Margin="0,0,0,8">
+                            输入新文件名的模板，使用 <Run Foreground="Blue" FontWeight="Bold">{n}</Run> 作为序号占位符。
+                        </TextBlock>
+                        <Border Background="#FFE8E8E8" Padding="10" Margin="0,5,0,0" CornerRadius="3">
+                            <StackPanel>
+                                <TextBlock Text="示例：" FontWeight="Bold" FontSize="13" Margin="0,0,0,5"/>
+                                <TextBlock FontSize="13" Foreground="#FF666666">
+                                    模板：<Run Foreground="Blue" FontWeight="Bold">检查记录-{n}</Run>，序号位数：留空
+                                </TextBlock>
+                                <TextBlock FontSize="13" Foreground="#FF666666" Margin="0,3,0,0">
+                                    结果：检查记录-1.png、检查记录-2.png、检查记录-3.png...
+                                </TextBlock>
+                                <TextBlock FontSize="13" Foreground="#FF666666" Margin="0,8,0,0">
+                                    模板：<Run Foreground="Blue" FontWeight="Bold">照片_{n}</Run>，序号位数：<Run FontWeight="Bold">3</Run>
+                                </TextBlock>
+                                <TextBlock FontSize="13" Foreground="#FF666666" Margin="0,3,0,0">
+                                    结果：照片_001.jpg、照片_002.jpg、照片_003.jpg...
+                                </TextBlock>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Border>
+                
+                <!-- 步骤4 -->
+                <Border Background="#FFF5F5F5" Padding="15" Margin="0,0,0,15" CornerRadius="5">
+                    <StackPanel>
+                        <TextBlock Text="4. 修改后缀（可选）" FontSize="16" FontWeight="Bold" Foreground="#FF4CAF50" Margin="0,0,0,10"/>
+                        <TextBlock TextWrapping="Wrap" FontSize="14" Foreground="#FF333333" Margin="0,0,0,8">
+                            勾选【修改文件后缀】后，输入新的后缀名（如 png、jpg）。
+                        </TextBlock>
+                        <TextBlock TextWrapping="Wrap" FontSize="14" Foreground="#FF666666">
+                            不勾选则保留原文件后缀。
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+                
+                <!-- 步骤5 -->
+                <Border Background="#FFF5F5F5" Padding="15" Margin="0,0,0,15" CornerRadius="5">
+                    <StackPanel>
+                        <TextBlock Text="5. 实时预览" FontSize="16" FontWeight="Bold" Foreground="#FF4CAF50" Margin="0,0,0,10"/>
+                        <TextBlock TextWrapping="Wrap" FontSize="14" Foreground="#FF333333" Margin="0,0,0,8">
+                            任何配置修改后，预览效果会自动刷新，无需手动点击。
+                        </TextBlock>
+                        <TextBlock TextWrapping="Wrap" FontSize="14" Foreground="#FF333333">
+                            如需重新从文件夹加载文件，点击【刷新预览】按钮。
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+                
+                <!-- 步骤6 -->
+                <Border Background="#FFF5F5F5" Padding="15" Margin="0,0,0,15" CornerRadius="5">
+                    <StackPanel>
+                        <TextBlock Text="6. 执行重命名" FontSize="16" FontWeight="Bold" Foreground="#FF4CAF50" Margin="0,0,0,10"/>
+                        <TextBlock TextWrapping="Wrap" FontSize="14" Foreground="#FF333333" Margin="0,0,0,8">
+                            确认预览无误后，点击【开始重命名】执行操作。
+                        </TextBlock>
+                        <TextBlock TextWrapping="Wrap" FontSize="14" Foreground="#FF333333">
+                            若有文件名重复或文件被占用，会自动跳过并继续处理其余文件。
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+                
+                <!-- 注意事项 -->
+                <Border Background="#FFFFF3E0" Padding="15" Margin="0,0,0,15" CornerRadius="5" BorderBrush="#FFFF9800" BorderThickness="1">
+                    <StackPanel>
+                        <TextBlock Text="⚠ 注意事项" FontSize="16" FontWeight="Bold" Foreground="#FFFF9800" Margin="0,0,0,10"/>
+                        <TextBlock TextWrapping="Wrap" FontSize="14" Foreground="#FF333333" Margin="0,0,0,8">
+                            • 重命名操作无法撤销，请提前备份重要文件
+                        </TextBlock>
+                        <TextBlock TextWrapping="Wrap" FontSize="14" Foreground="#FF333333">
+                            • 文件被占用或重名时会跳过该文件
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+        
+        <!-- 关闭按钮 -->
+        <Button Grid.Row="2" Content="关闭" Width="100" Height="35" HorizontalAlignment="Right" 
+                Background="#FF2196F3" Foreground="White" FontWeight="Bold" 
+                Click="btnClose_Click" Margin="0,15,0,0"/>
+    </Grid>
+</Window>
